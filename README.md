@@ -1,16 +1,38 @@
-# React + Vite
+# CryptoTracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Egyoldalas webalkalmazás (SPA), amely lehetővé teszi élő piaci adatok lekérdezését (a 20 legnépszerűbb cryptovaluta aktuális adataival) és elmentését, kedvencként való eltárolását. React (vite) alapú alkalmazás.
 
-Currently, two official plugins are available:
+**Készítette:** Horváth Roland (XBFMYJ)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funkciók
 
-## React Compiler
+* **Valós piaci adatok:** A 20 legnépszerűbb kriptovaluta élő árfolyamának és 24 órán belüli árváltozásának lekérdezése a [Coingecko API](https://coingecko.com)-ról.
+* **Kedvencek kezelése:** Kriptovaluták hozzáadása a kedvencekhez a **Piacok** oldalon, kedvencek megjelenítése és törlésének opciója a **Kedvencek** oldalon.
+* **Állapotmegőrzés:** A kiválasztott kedvencek, az aktív nézet és a beállított téma tárolásra kerül a böngésző `localStorage`-ában, így frissítéskor nem vesznek el.
+* **SPA navigáció:** Újratöltés nélküli navigáció a **Piacok** és **Kedvencek** nézetek között.
+* **Globális téma:** Váltás világos és sötét téma között, az egész alkalmazásra kihat.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technikai megvalósítás
 
-## Expanding the ESLint configuration
+Az alkalmazás egymástól elkülönített komponensekre (`Navbar`, `Markets`, `Favorites`) épül, és a következő react hookokat használja:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* **`useState`**: Az API-tól érkező adatok, a betöltési állapot (`loading`), az aktuális nézet és a téma tárolása.
+* **`useEffect`**: Az adatok lekérése az alkalmazás indulásakor, állapotok szinkronizálása a 'localStorage'-ba.
+* **`useContext`**: A világos/sötét téma, témaváltó függvény megosztása a komponensek között.
+* **`useReducer`**: A kedvencek listájának állapotkezelése ('ADD_FAVORITE', 'REMOVE_FAVORITE' műveletek).
+
+## Telepítés és futtatás helyben
+
+1. Repó klónozása:
+    ```bash
+    git clone https://github.com/horvathro13/web1_hf_CryptoTracker
+    cd web1_hf_CryptoTracker
+    ```
+2. Függőségek telepítése:
+    ```bash
+    npm install
+    ```
+3. Fejlesztői szerver indítása:
+    ```bash
+    npm run dev
+    ```
